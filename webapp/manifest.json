@@ -1,0 +1,97 @@
+{
+  "_version": "1.81.0",
+  "sap.app": {
+    "id": "aab.moh.feb26.ui5",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.2",
+      "toolsId": "8cac21bc-a5e1-4b35-a156-3422e9c271ef"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.144.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      },
+      "resourceRoots": {
+  "aab.moh.feb26.ui5": "./"
+}
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "aab.moh.feb26.ui5.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "aab.moh.feb26.ui5.view",
+        "async": true,
+        "viewPath": "aab.moh.feb26.ui5.view"
+      },
+      "routes": [
+        { "pattern": "", "name": "StoreList", "target": "StoreList" },
+        { "pattern": "storeDetails", "name": "StoreDetails", "target": "StoreDetails" },
+        { "pattern": "productDetails", "name": "ProductDetails", "target": "ProductDetails" }
+      ],
+      "targets": {
+  "StoreList": { "viewName": "StoreList" },
+  "StoreDetails": { "viewName": "StoreDetails" },
+  "ProductDetails": { "viewName": "ProductDetails"}
+}
+      
+    },
+    "rootView": {
+      "viewName": "aab.moh.feb26.ui5.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    }
+  } 
+}

@@ -1,0 +1,10 @@
+<mvc:View 
+controllerName="aab.moh.feb26.ui5.controller.StoreList"
+xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+  <Page title="StoreList">
+    <content>
+          <Text text="Hello from StoreList"/>
+      <Button text="Go to StoreDetails" press=".onGoToStoreDetails"/>
+    </content>
+  </Page>
+</mvc:View>

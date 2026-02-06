@@ -1,0 +1,6 @@
+<mvc:View controllerName="aab.moh.feb26.ui5.controller.aab-moh-feb26-ui5"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    </Page>
+</mvc:View>
