@@ -49,12 +49,16 @@
       "cozy": true
     },
     "models": {
+      "dataModel": {
+  "type": "sap.ui.model.json.JSONModel",
+  "uri": "model/data.json"
+      },
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
           "bundleName": "aab.moh.feb26.ui5.i18n.i18n"
         }
-      }
+    }
     },
     "resources": {
       "css": [
@@ -77,8 +81,8 @@
       },
       "routes": [
         { "pattern": "", "name": "StoreList", "target": "StoreList" },
-        { "pattern": "storeDetails", "name": "StoreDetails", "target": "StoreDetails" },
-        { "pattern": "productDetails", "name": "ProductDetails", "target": "ProductDetails" }
+        { "pattern": "store/{storeId}", "name": "StoreDetails", "target": "StoreDetails" },
+        { "pattern": "store/{storeId}/product/{productId}", "name": "ProductDetails", "target": "ProductDetails" }
       ],
       "targets": {
   "StoreList": { "viewName": "StoreList" },

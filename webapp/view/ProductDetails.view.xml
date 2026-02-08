@@ -4,9 +4,81 @@
   xmlns="sap.m">
 
   <Page title="ProductDetails">
-    <content>
-      <Text text="Welcome to ProductDetails"/>
-      <Button text="Go to StoreDetails" press=".onGoToStoreDetails"/>
+      <content>
+      <Breadcrumbs>
+        <links>
+          <Link text="Stores List" press=".onNavToStoreList" />
+          <Link text="Store's Details" press=".onNavBackToStoreDetails" />
+        </links>
+     
+        <currentLocation>
+          <Link text="Product Details" enabled="false"/>
+        </currentLocation>
+      
+      </Breadcrumbs>
+
+      <!-- Title -->
+      <Title text="Product Details" level="H2" class="sapUiSmallMarginTop" />
+
+      <!-- Top info row -->
+      <HBox wrap="Wrap" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+        <VBox class="sapUiSmallMarginEnd">
+          <Text text="Price: {dataModel>price} {dataModel>currency}" />
+          <Text text="Rating: {dataModel>rating}" />
+        </VBox>
+
+        <VBox class="sapUiSmallMarginEnd">
+          <!-- If you don’t have a real product date, you can reuse comment date or leave blank -->
+          <Text text="Model: {dataModel>countryOfOrigin}" />
+        </VBox>
+
+        <VBox>
+          <Text text="ProductionCompanyName: {dataModel>productionCompany}" />
+          <ObjectStatus
+            text="{= ${dataModel>status} === 'OUT_OF_STOCK' ? 'Out of Stock' : (${dataModel>status} === 'STORAGE' ? 'Storage' : 'OK') }"
+            state="{= ${dataModel>status} === 'OUT_OF_STOCK' ? 'Error' : (${dataModel>status} === 'STORAGE' ? 'Warning' : 'Success') }"
+          />
+        </VBox>
+      </HBox>
+
+      <!-- Specs + Supplier Info block -->
+      <VBox class="sapUiSmallMarginTop">
+        <Text text="Specs: {dataModel>specs}" wrapping="true" />
+        <Text text="SupplierInfo: {dataModel>supplierInfo}" wrapping="true" class="sapUiSmallMarginTop" />
+      </VBox>
+
+      <!-- Comment input (UI only) -->
+      <HBox class="sapUiSmallMarginTop" alignItems="Start">
+        <Avatar icon="sap-icon://person-placeholder" class="sapUiSmallMarginEnd"/>
+        <VBox width="100%">
+          <HBox>
+            <Input placeholder="Author name" width="250px" class="sapUiSmallMarginEnd"/>
+            <RatingIndicator maxValue="5" editable="true" />
+          </HBox>
+          <TextArea placeholder="Write a comment..." width="100%" rows="3" class="sapUiSmallMarginTop"/>
+        </VBox>
+      </HBox>
+
+      <!-- Comments list -->
+      <List
+        headerText="Comments"
+        class="sapUiSmallMarginTop"
+        items="{dataModel>comments}">
+        <CustomListItem>
+          <HBox alignItems="Start">
+            <Avatar icon="sap-icon://person-placeholder" class="sapUiSmallMarginEnd"/>
+            <VBox width="100%">
+              <HBox justifyContent="SpaceBetween">
+                <Text text="{dataModel>author}" />
+                <Text text="{dataModel>date}" />
+              </HBox>
+              <RatingIndicator value="{dataModel>rating}" maxValue="5" editable="false" />
+              <Text text="{dataModel>text}" wrapping="true" class="sapUiSmallMarginTop"/>
+            </VBox>
+          </HBox>
+        </CustomListItem>
+      </List>
+
     </content>
   </Page>
 

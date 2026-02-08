@@ -1,7 +1,9 @@
 sap.ui.define([
     "sap/ui/core/UIComponent",
-     "aab/moh/feb26/ui5/model/models"
-], (UIComponent, models) => {
+    "sap/ui/model/json/JSONModel",
+     "aab/moh/feb26/ui5/model/models",
+     "sap/ui/Device"
+], function (UIComponent, JSONModel, models, Device)  {
     "use strict";
 
     return UIComponent.extend("aab.moh.feb26.ui5.Component", {
@@ -18,6 +20,11 @@ sap.ui.define([
 
             // set the device model
             this.setModel(models.createDeviceModel(), "device");
+            
+                const oAppStateModel = new JSONModel({
+                    selectedStore: {}
+                  });
+                  this.setModel(oAppStateModel, "appStateModel");
 
             // enable routing
             this.getRouter().initialize();

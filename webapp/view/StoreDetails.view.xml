@@ -4,10 +4,100 @@
   xmlns="sap.m">
 
   <Page title="StoreDetails">
-    <content>
-      <Text text="Welcome to StoreDetails"/>
-      <Button text="Back to StoreList" press=".onBackToStoreList"/>
-      <Button text="Go to ProductDetails" press=".onGoToProductDetails"/>
+
+         <!-- Breadcrumbs -->
+         <Breadcrumbs>
+  <links>
+    <Link text="Stores List" press=".onNavToStoreList" />
+  </links>
+
+  <currentLocation>
+    <Link text="Store's Details" enabled="false" />
+  </currentLocation>
+</Breadcrumbs>
+
+
+         <content>
+      <!-- Store Info (binds because the VIEW is bound to /stores/<index>) -->
+      <HBox wrap="Wrap" justifyContent="SpaceBetween">
+        <VBox class="sapUiSmallMarginEnd">
+          <Text text="Email: {dataModel>email}" />
+          <Text text="Phone Number: {dataModel>phone}" />
+          <Text text="Address: {dataModel>address}" />
+        </VBox>
+
+        <VBox>
+          <Text text="Established: {dataModel>established}" />
+          <Text text="Floor Area: {dataModel>floorArea} sq.m" />
+        </VBox>
+      </HBox>
+
+      <!-- Tabs + Products Table -->
+      <IconTabBar class="sapUiSmallMarginTop" expandable="false">
+      
+        <items>
+    <IconTabFilter
+      key="ALL"
+      text="All"
+      count="{dataModel>statusCounts/ALL}" />
+
+    <IconTabFilter
+      key="OK"
+      text="OK"
+      icon="sap-icon://sys-enter-2"
+      iconColor="Positive"
+      count="{dataModel>statusCounts/OK}" />
+
+    <IconTabFilter
+      key="STORAGE"
+      text="Storage"
+      icon="sap-icon://shipping-status"
+      iconColor="Critical"
+      count="{dataModel>statusCounts/STORAGE}" />
+
+    <IconTabFilter
+      key="OUT_OF_STOCK"
+      text="Out of Stock"
+      icon="sap-icon://error"
+      iconColor="Negative"
+      count="{dataModel>statusCounts/OUT_OF_STOCK}" />
+  </items>
+        <content>
+          <Toolbar>
+            <Title text="Products" level="H3" />
+            <ToolbarSpacer />
+            <SearchField width="250px" placeholder="Search" />
+          </Toolbar>
+
+          <!-- ✅ sap.m.Table (NOT empty because products binding is correct) -->
+          <Table items="{dataModel>products}">
+            <columns>
+              <Column><Text text="Name" /></Column>
+              <Column><Text text="Price" /></Column>
+              <Column><Text text="Specs" /></Column>
+              <Column><Text text="Supplier Info" /></Column>
+              <Column><Text text="Country of Origin" /></Column>
+              <Column><Text text="Prod. Company" /></Column>
+              <Column><Text text="Rating" /></Column>
+            </columns>
+
+            <items>
+              <ColumnListItem type="Navigation" press=".onProductPress">
+                <cells>
+                  <Text text="{dataModel>name}" />
+                  <Text text="{dataModel>price} {dataModel>currency}" />
+                  <Text text="{dataModel>specs}" />
+                  <Text text="{dataModel>supplierInfo}" />
+                  <Text text="{dataModel>countryOfOrigin}" />
+                  <Text text="{dataModel>productionCompany}" />
+                  <RatingIndicator value="{dataModel>rating}" maxValue="5" editable="false" />
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+
+        </content>
+      </IconTabBar>
     </content>
   </Page>
 

@@ -1,10 +1,39 @@
 <mvc:View 
 controllerName="aab.moh.feb26.ui5.controller.StoreList"
 xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
-  <Page title="StoreList">
+   <Page title="{i18n>storesListTitle}">
+   
+    <subHeader>
+      <Toolbar>
+        <content>
+          <SearchField
+            placeholder="{i18n>searchPlaceholder}"
+            width="100%" />
+        </content>
+      </Toolbar>
+    </subHeader>
+
+    <!-- Main content: list of stores -->
     <content>
-          <Text text="Hello from StoreList"/>
-      <Button text="Go to StoreDetails" press=".onGoToStoreDetails"/>
+      <List
+        id="storesList"
+        mode="None"
+        items="{dataModel>/stores}">
+        <items>
+       <ObjectListItem
+  title="{dataModel>name}"
+  number="{dataModel>floorArea}"
+  numberUnit="sqm"
+  type="Navigation"
+  press=".onStorePress">
+
+  <attributes>
+    <ObjectAttribute text="{dataModel>address}" />
+  </attributes>
+
+</ObjectListItem>
+          </items>
+      </List>
     </content>
   </Page>
 </mvc:View>
