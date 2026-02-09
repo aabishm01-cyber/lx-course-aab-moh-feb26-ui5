@@ -14,10 +14,9 @@ sap.ui.define(["sap/ui/core/mvc/Controller"], function (Controller) {
   
         const iIndex = aStores.findIndex(s => s.id === sStoreId);
         if (iIndex === -1) {
-          return; // store not found (avoid crash)
+          return; 
         }
   
-        // Bind entire view to the selected store object
         this.getView().bindElement({
           path: `/stores/${iIndex}`,
           model: "dataModel"
@@ -29,8 +28,6 @@ sap.ui.define(["sap/ui/core/mvc/Controller"], function (Controller) {
       },
 
       onStatusSelect: function () {
-        // No filtering required (homework says no filtering/searching logic)
-        // You can keep this empty or store selected key in appStateModel if you have one.
       },
   
       onProductPress: function (oEvent) {

@@ -5,7 +5,7 @@
 
   <Page title="StoreDetails">
 
-         <!-- Breadcrumbs -->
+    
          <Breadcrumbs>
   <links>
     <Link text="Stores List" press=".onNavToStoreList" />
@@ -18,7 +18,6 @@
 
 
          <content>
-      <!-- Store Info (binds because the VIEW is bound to /stores/<index>) -->
       <HBox wrap="Wrap" justifyContent="SpaceBetween">
         <VBox class="sapUiSmallMarginEnd">
           <Text text="Email: {dataModel>email}" />
@@ -32,7 +31,6 @@
         </VBox>
       </HBox>
 
-      <!-- Tabs + Products Table -->
       <IconTabBar class="sapUiSmallMarginTop" expandable="false">
       
         <items>
@@ -69,7 +67,6 @@
             <SearchField width="250px" placeholder="Search" />
           </Toolbar>
 
-          <!-- ✅ sap.m.Table (NOT empty because products binding is correct) -->
           <Table items="{dataModel>products}">
             <columns>
               <Column><Text text="Name" /></Column>

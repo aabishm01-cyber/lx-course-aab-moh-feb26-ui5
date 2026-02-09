@@ -17,10 +17,10 @@
       
       </Breadcrumbs>
 
-      <!-- Title -->
+      
       <Title text="Product Details" level="H2" class="sapUiSmallMarginTop" />
 
-      <!-- Top info row -->
+      
       <HBox wrap="Wrap" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
         <VBox class="sapUiSmallMarginEnd">
           <Text text="Price: {dataModel>price} {dataModel>currency}" />
@@ -28,7 +28,6 @@
         </VBox>
 
         <VBox class="sapUiSmallMarginEnd">
-          <!-- If you don’t have a real product date, you can reuse comment date or leave blank -->
           <Text text="Model: {dataModel>countryOfOrigin}" />
         </VBox>
 
@@ -41,13 +40,12 @@
         </VBox>
       </HBox>
 
-      <!-- Specs + Supplier Info block -->
+      
       <VBox class="sapUiSmallMarginTop">
         <Text text="Specs: {dataModel>specs}" wrapping="true" />
         <Text text="SupplierInfo: {dataModel>supplierInfo}" wrapping="true" class="sapUiSmallMarginTop" />
       </VBox>
 
-      <!-- Comment input (UI only) -->
       <HBox class="sapUiSmallMarginTop" alignItems="Start">
         <Avatar icon="sap-icon://person-placeholder" class="sapUiSmallMarginEnd"/>
         <VBox width="100%">
@@ -59,7 +57,7 @@
         </VBox>
       </HBox>
 
-      <!-- Comments list -->
+      
       <List
         headerText="Comments"
         class="sapUiSmallMarginTop"

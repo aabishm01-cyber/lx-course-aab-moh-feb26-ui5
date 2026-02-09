@@ -13,7 +13,6 @@ xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
       </Toolbar>
     </subHeader>
 
-    <!-- Main content: list of stores -->
     <content>
       <List
         id="storesList"

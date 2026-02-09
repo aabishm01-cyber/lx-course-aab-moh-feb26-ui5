@@ -21,13 +21,11 @@ sap.ui.define(["sap/ui/core/mvc/Controller"], function (Controller) {
         const iProductIndex = aProducts.findIndex(p => p.id === sProductId);
         if (iProductIndex === -1) return;
   
-        // Bind whole page to the selected product
         this.getView().bindElement({
           path: `/stores/${iStoreIndex}/products/${iProductIndex}`,
           model: "dataModel"
         });
   
-        // storeId needed for breadcrumb back
         this._sStoreId = sStoreId;
       },
   
