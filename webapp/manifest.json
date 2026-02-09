@@ -5,7 +5,21 @@
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
-      "version": "0.0.1"
+      "version": "0.0.1",
+      "crossNavigation": {
+  "inbounds": {
+    "display": {
+      "semanticObject": "aabmohfeb26ui5lxcourseaabmohfe",
+      "action": "display",
+      "title": "Store App",
+      "signature": {
+        "parameters": {},
+        "additionalParameters": "allowed"
+      }
+    }
+  }
+}
+      
     },
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
@@ -32,18 +46,18 @@
       "phone": true
     }
   },
-  "sap.ui5": {
-    "flexEnabled": true,
-    "dependencies": {
-      "minUI5Version": "1.144.1",
-      "libs": {
-        "sap.m": {},
-        "sap.ui.core": {}
-      },
-      "resourceRoots": {
-  "aab.moh.feb26.ui5": "./"
-}
-    },
+ "sap.ui5": {
+  "resourceRoots": {
+    "aab.moh.feb26.ui5": "./"
+  },
+  "flexEnabled": true,
+  "dependencies": {
+    "minUI5Version": "1.144.1",
+    "libs": {
+      "sap.m": {},
+      "sap.ui.core": {}
+    }
+  },
     "contentDensities": {
       "compact": true,
       "cozy": true
